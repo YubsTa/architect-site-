@@ -9,19 +9,22 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        canvas: 'var(--color-canvas)',
-        surface: 'var(--color-surface)',
+        canvas: {
+          DEFAULT: '#F7F6F2',
+          hover: '#EFECE5',
+        },
+        surface: '#FFFFFF',
         ink: {
-          primary: 'var(--color-ink-primary)',
-          secondary: 'var(--color-ink-secondary)',
+          primary: '#222320',
+          secondary: '#77766F',
         },
         accent: {
-          DEFAULT: 'var(--color-accent)',
-          dark: 'var(--color-accent-dark)',
+          DEFAULT: '#B7AA96',
+          dark: '#9D8F7A',
         },
         border: {
-          subtle: 'var(--color-border-subtle)',
-          strong: 'var(--color-border-strong)',
+          subtle: '#E6E3DC',
+          strong: '#D8D5CE',
         },
       },
       fontFamily: {
@@ -29,14 +32,14 @@ const config: Config = {
         sans: ['var(--font-inter)', 'system-ui', '-apple-system', 'sans-serif'],
       },
       fontSize: {
-        'display-xl': ['clamp(2.5rem, 5vw, 4.5rem)', { lineHeight: '1.08', letterSpacing: '-0.02em' }],
-        'display-lg': ['clamp(2rem, 3.8vw, 3.25rem)', { lineHeight: '1.12', letterSpacing: '-0.015em' }],
-        'display-md': ['clamp(1.5rem, 2.5vw, 2.25rem)', { lineHeight: '1.18', letterSpacing: '-0.01em' }],
-        'display-sm': ['clamp(1.25rem, 1.8vw, 1.5rem)', { lineHeight: '1.28', letterSpacing: '-0.005em' }],
-        'body-lg': ['1.125rem', { lineHeight: '1.7' }],
-        'body-md': ['1rem', { lineHeight: '1.7' }],
+        'display-xl': ['clamp(2.35rem, 4.6vw, 4.25rem)', { lineHeight: '1.08', letterSpacing: '-0.02em' }],
+        'display-lg': ['clamp(1.85rem, 3.4vw, 3rem)', { lineHeight: '1.14', letterSpacing: '-0.015em' }],
+        'display-md': ['clamp(1.45rem, 2.3vw, 2.15rem)', { lineHeight: '1.2', letterSpacing: '-0.01em' }],
+        'display-sm': ['clamp(1.2rem, 1.6vw, 1.5rem)', { lineHeight: '1.28', letterSpacing: '-0.005em' }],
+        'body-lg': ['1.0625rem', { lineHeight: '1.72' }],
+        'body-md': ['0.96875rem', { lineHeight: '1.7' }],
         'body-sm': ['0.875rem', { lineHeight: '1.6' }],
-        caption: ['0.75rem', { lineHeight: '1.5', letterSpacing: '0.02em' }],
+        caption: ['0.75rem', { lineHeight: '1.45', letterSpacing: '0.06em' }],
       },
       maxWidth: {
         editorial: '84rem',
@@ -56,7 +59,8 @@ const config: Config = {
       },
       boxShadow: {
         subtle: '0 1px 2px rgba(34, 35, 32, 0.04)',
-        elevated: '0 8px 30px rgba(34, 35, 32, 0.06)',
+        header: '0 2px 10px rgba(34, 35, 32, 0.04)',
+        elevated: '0 6px 24px rgba(34, 35, 32, 0.12)',
       },
       transitionTimingFunction: {
         architectural: 'cubic-bezier(0.22, 1, 0.36, 1)',
