@@ -1,0 +1,163 @@
+{
+  "meta": {
+    "defaultTitle": "Architecture Studio",
+    "defaultDescription": "Minimalist architecture studio — architectural design, interior architecture, technical drawings, and 3D visualization in Algeria and internationally."
+  },
+  "skipToContent": "Skip to main content",
+  "nav": {
+    "home": "Home",
+    "projects": "Projects",
+    "services": "Services",
+    "studio": "Studio",
+    "contactCta": "Discuss your project",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
+    "primaryNavLabel": "Primary navigation",
+    "languageSwitcherLabel": "Select language"
+  },
+  "hero": {
+    "title": "From imagination to reality.",
+    "subtitle": "Every project begins with an idea. We give it form, material, and life.",
+    "primaryCta": "Discuss your project",
+    "secondaryCta": "Explore projects",
+    "sliderFinishedLabel": "Completed",
+    "sliderSketchLabel": "Sketch",
+    "sliderAriaLabel": "Interactive comparison between the finished architecture on the left and the hand-drawn sketch on the right",
+    "sliderHint": "Drag or use arrow keys to compare",
+    "demoBadge": "Demonstration concept"
+  },
+  "home": {
+    "studioLabel": "The Studio",
+    "studioTitle": "Calm, precise, and enduring architecture.",
+    "studioBody": "We design spaces shaped by natural daylight, regional climate, and balanced proportions. Every drawn line responds to real daily life and its specific site.",
+    "studioCta": "Discover the studio",
+    "featuredLabel": "Selected Work",
+    "featuredTitle": "Featured projects",
+    "featuredAllLink": "View all projects",
+    "servicesLabel": "Services",
+    "servicesTitle": "Tailored architectural missions at every stage",
+    "servicesAllLink": "Explore services",
+    "processLabel": "Process",
+    "processTitle": "Our architectural workflow",
+    "testimonialsLabel": "Testimonials",
+    "testimonialsTitle": "Client perspectives",
+    "ctaTitle": "Your next project starts here.",
+    "ctaSubtitle": "Share your site, program, or renovation goals. We will respond clearly with recommended next steps.",
+    "ctaButton": "Discuss your project"
+  },
+  "projects": {
+    "pageTitle": "Projects",
+    "pageSubtitle": "A curated selection of architectural studies, contemporary residences, and interior spaces.",
+    "filterAll": "All",
+    "categories": {
+      "residential": "Residential",
+      "villa": "Villa",
+      "commercial": "Commercial",
+      "interior": "Interior Design",
+      "renovation": "Renovation"
+    },
+    "emptyTitle": "No projects in this category",
+    "emptyBody": "Select another category or view the full portfolio.",
+    "resetFilter": "Show all projects",
+    "demoTag": "Demonstration concept",
+    "metaCategory": "Category",
+    "metaLocation": "Location",
+    "metaYear": "Year",
+    "metaArea": "Area",
+    "sqmUnit": "m²",
+    "beforeAfterTitle": "From sketch to reality",
+    "galleryTitle": "Project gallery",
+    "plansTitle": "Architectural plans",
+    "rendersTitle": "3D visualizations",
+    "previousProject": "Previous project",
+    "nextProject": "Next project",
+    "backToPortfolio": "Back to projects",
+    "projectCtaTitle": "Planning a similar project?",
+    "projectCtaButton": "Discuss your project"
+  },
+  "services": {
+    "pageTitle": "Services",
+    "pageSubtitle": "From initial sketches to technical drawings and 3D visualizations, each engagement is scoped to your project.",
+    "ctaTitle": "Looking for tailored architectural guidance?",
+    "ctaButton": "Request a consultation"
+  },
+  "studio": {
+    "pageTitle": "The Studio",
+    "pageSubtitle": "An architectural practice grounded in listening, material restraint, and technical rigor.",
+    "bioTitle": "Architect profile",
+    "bioConfigurableNotice": "The architect's verified biography, credentials, and official portrait will be populated from the admin settings once confirmed.",
+    "philosophyTitle": "Philosophy",
+    "philosophyBody": "We favor legible volumes, honest materials, and a quiet dialogue between interior space, natural light, and landscape.",
+    "approachTitle": "Our approach",
+    "approachItems": [
+      {
+        "title": "Listening & brief",
+        "body": "Understanding daily rhythms, budget realities, and site potential before drawing the first line."
+      },
+      {
+        "title": "Constructive precision",
+        "body": "Pairing refined architectural drawing with rigorous technical documentation suited to Algerian and international contexts."
+      },
+      {
+        "title": "Clarity",
+        "body": "A transparent mission scope at every phase, backed by detailed drawings and faithful visualizations."
+      }
+    ],
+    "ctaProjects": "View projects",
+    "ctaContact": "Get in touch"
+  },
+  "contact": {
+    "pageTitle": "Discuss your project",
+    "pageSubtitle": "Share the outlines of your project to arrange an initial consultation or request a proposal.",
+    "directTitle": "Direct contact",
+    "whatsappLabel": "WhatsApp",
+    "whatsappCta": "Message on WhatsApp",
+    "emailLabel": "Email",
+    "locationLabel": "Location",
+    "notConfigured": "To be configured in studio settings",
+    "form": {
+      "fullName": "Full name",
+      "email": "Email address",
+      "phone": "Phone / WhatsApp (optional)",
+      "location": "Country and city",
+      "projectType": "Project type",
+      "description": "Project description",
+      "budget": "Estimated budget (optional)",
+      "area": "Approximate area in m² (optional)",
+      "timeline": "Desired timeline (optional)",
+      "consent": "I agree that my details will be used solely to respond to my architectural inquiry.",
+      "submit": "Send inquiry",
+      "submitting": "Sending...",
+      "successTitle": "Your inquiry has been received.",
+      "successBody": "Thank you for reaching out. The studio will respond shortly.",
+      "errorGeneric": "Something went wrong while sending your inquiry. Please try again or reach out directly.",
+      "projectTypes": {
+        "house": "Single-family house",
+        "villa": "Villa",
+        "residential_building": "Residential building",
+        "commercial": "Commercial space",
+        "office": "Office",
+        "interior": "Interior design",
+        "renovation": "Renovation",
+        "other": "Other"
+      }
+    }
+  },
+  "legal": {
+    "privacyTitle": "Privacy Policy",
+    "privacyIntro": "Information submitted through the contact form is used exclusively to review and respond to your architectural inquiry.",
+    "legalTitle": "Legal Notice",
+    "legalIntro": "Full legal notice details (studio registration, architect credentials, address, and publisher) are configurable before production launch."
+  },
+  "footer": {
+    "navigationTitle": "Navigation",
+    "contactTitle": "Contact",
+    "legalTitle": "Information",
+    "privacy": "Privacy Policy",
+    "legal": "Legal Notice",
+    "locationPending": "Location to be configured (Algeria & international)",
+    "emailPending": "Studio email to be configured",
+    "phonePending": "Phone / WhatsApp to be configured",
+    "rights": "All rights reserved."
+  }
+}

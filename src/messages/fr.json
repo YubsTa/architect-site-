@@ -1,0 +1,163 @@
+{
+  "meta": {
+    "defaultTitle": "Architecture Studio",
+    "defaultDescription": "Cabinet d’architecture minimaliste — conception architecturale, design intérieur, plans techniques et visualisation 3D en Algérie et à l’international."
+  },
+  "skipToContent": "Aller au contenu principal",
+  "nav": {
+    "home": "Accueil",
+    "projects": "Projets",
+    "services": "Services",
+    "studio": "Studio",
+    "contactCta": "Parlons de votre projet",
+    "openMenu": "Ouvrir le menu",
+    "closeMenu": "Fermer le menu",
+    "primaryNavLabel": "Navigation principale",
+    "languageSwitcherLabel": "Choisir la langue"
+  },
+  "hero": {
+    "title": "De l’imagination à la réalité.",
+    "subtitle": "Chaque projet commence par une idée. Nous lui donnons forme, matière et vie.",
+    "primaryCta": "Parlons de votre projet",
+    "secondaryCta": "Découvrir les projets",
+    "sliderFinishedLabel": "Réalisation",
+    "sliderSketchLabel": "Dessin",
+    "sliderAriaLabel": "Comparateur interactif entre la réalisation architecturale à gauche et le dessin à main levée à droite",
+    "sliderHint": "Glissez ou utilisez les flèches du clavier pour comparer",
+    "demoBadge": "Concept de démonstration"
+  },
+  "home": {
+    "studioLabel": "Le studio",
+    "studioTitle": "Une architecture calme, précise et durable.",
+    "studioBody": "Nous concevons des espaces pensés pour la lumière naturelle, le climat méditerranéen et la justesse des proportions. Chaque ligne dessinée répond à un usage réel et à un lieu précis.",
+    "studioCta": "Découvrir le studio",
+    "featuredLabel": "Sélection",
+    "featuredTitle": "Projets sélectionnés",
+    "featuredAllLink": "Tous les projets",
+    "servicesLabel": "Prestations",
+    "servicesTitle": "Des missions adaptées à chaque étape du projet",
+    "servicesAllLink": "Explorer nos services",
+    "processLabel": "Méthode",
+    "processTitle": "Notre processus architectural",
+    "testimonialsLabel": "Témoignages",
+    "testimonialsTitle": "Ce que disent nos clients",
+    "ctaTitle": "Votre prochain projet commence ici.",
+    "ctaSubtitle": "Présentez-nous votre terrain, votre programme ou votre projet de rénovation. Nous vous répondons avec clarté sur les premières étapes.",
+    "ctaButton": "Parlons de votre projet"
+  },
+  "projects": {
+    "pageTitle": "Projets",
+    "pageSubtitle": "Une sélection d’études architecturales, de maisons contemporaines et d’espaces intérieurs.",
+    "filterAll": "Tous",
+    "categories": {
+      "residential": "Résidentiel",
+      "villa": "Villa",
+      "commercial": "Commercial",
+      "interior": "Design intérieur",
+      "renovation": "Rénovation"
+    },
+    "emptyTitle": "Aucun projet dans cette catégorie",
+    "emptyBody": "Sélectionnez une autre catégorie ou consultez l’ensemble du portfolio.",
+    "resetFilter": "Voir tous les projets",
+    "demoTag": "Concept de démonstration",
+    "metaCategory": "Catégorie",
+    "metaLocation": "Localisation",
+    "metaYear": "Année",
+    "metaArea": "Surface",
+    "sqmUnit": "m²",
+    "beforeAfterTitle": "Du dessin à la réalisation",
+    "galleryTitle": "Galerie du projet",
+    "plansTitle": "Plans et études techniques",
+    "rendersTitle": "Visualisations 3D",
+    "previousProject": "Projet précédent",
+    "nextProject": "Projet suivant",
+    "backToPortfolio": "Retour aux projets",
+    "projectCtaTitle": "Un projet similaire en tête ?",
+    "projectCtaButton": "Discuter de votre projet"
+  },
+  "services": {
+    "pageTitle": "Services",
+    "pageSubtitle": "De la première esquisse aux plans techniques et aux rendus 3D, chaque mission est définie selon vos besoins réels.",
+    "ctaTitle": "Besoin d’un accompagnement sur mesure ?",
+    "ctaButton": "Demander un devis"
+  },
+  "studio": {
+    "pageTitle": "Le Studio",
+    "pageSubtitle": "Une pratique architecturale fondée sur l’écoute, la sobriété constructive et l’exigence du détail.",
+    "bioTitle": "Présentation de l’architecte",
+    "bioConfigurableNotice": "La biographie détaillée, les diplômes vérifiés et le portrait officiel seront renseignés depuis l’administration dès confirmation par le cabinet.",
+    "philosophyTitle": "Philosophie",
+    "philosophyBody": "Nous privilégions des volumes lisibles, des matériaux pérennes et un dialogue constant entre l’intérieur, la lumière et le paysage.",
+    "approachTitle": "Notre approche",
+    "approachItems": [
+      {
+        "title": "Écoute & programme",
+        "body": "Comprendre les usages quotidiens, les contraintes budgétaires et le potentiel exact de chaque site avant de tracer la première ligne."
+      },
+      {
+        "title": "Justesse constructive",
+        "body": "Associer dessin architectural soigné, études techniques rigoureuses et matériaux adaptés au contexte climatique algérien et international."
+      },
+      {
+        "title": "Transparence",
+        "body": "Un périmètre de mission clair à chaque phase, validé par des plans précis et des visualisations fidèles."
+      }
+    ],
+    "ctaProjects": "Voir les projets",
+    "ctaContact": "Prendre contact"
+  },
+  "contact": {
+    "pageTitle": "Parlons de votre projet",
+    "pageSubtitle": "Partagez les grandes lignes de votre projet pour organiser un premier échange ou recevoir une proposition d’accompagnement.",
+    "directTitle": "Coordonnées directes",
+    "whatsappLabel": "WhatsApp",
+    "whatsappCta": "Écrire sur WhatsApp",
+    "emailLabel": "Email",
+    "locationLabel": "Localisation",
+    "notConfigured": "À configurer dans les paramètres du studio",
+    "form": {
+      "fullName": "Nom et prénom",
+      "email": "Adresse email",
+      "phone": "Téléphone / WhatsApp (facultatif)",
+      "location": "Pays et ville",
+      "projectType": "Type de projet",
+      "description": "Description du besoin",
+      "budget": "Budget estimatif (facultatif)",
+      "area": "Surface approximative en m² (facultatif)",
+      "timeline": "Délai souhaité (facultatif)",
+      "consent": "J’accepte que mes informations soient utilisées uniquement pour répondre à ma demande de projet.",
+      "submit": "Envoyer la demande",
+      "submitting": "Envoi en cours...",
+      "successTitle": "Votre demande a bien été enregistrée.",
+      "successBody": "Merci pour votre message. Le studio reviendra vers vous dans les meilleurs délais.",
+      "errorGeneric": "Une erreur est survenue lors de l’envoi. Veuillez réessayer ou contacter le studio directement.",
+      "projectTypes": {
+        "house": "Maison individuelle",
+        "villa": "Villa",
+        "residential_building": "Immeuble résidentiel",
+        "commercial": "Commerce",
+        "office": "Bureau",
+        "interior": "Aménagement intérieur",
+        "renovation": "Rénovation",
+        "other": "Autre"
+      }
+    }
+  },
+  "legal": {
+    "privacyTitle": "Politique de confidentialité",
+    "privacyIntro": "Les informations transmises via le formulaire de contact sont exclusivement utilisées pour étudier et répondre à votre demande architecturale.",
+    "legalTitle": "Mentions légales",
+    "legalIntro": "Les mentions légales complètes (raison sociale, agrément d’architecte, adresse et responsable de publication) sont configurables avant la mise en production."
+  },
+  "footer": {
+    "navigationTitle": "Navigation",
+    "contactTitle": "Contact",
+    "legalTitle": "Informations",
+    "privacy": "Politique de confidentialité",
+    "legal": "Mentions légales",
+    "locationPending": "Localisation à configurer (Algérie & international)",
+    "emailPending": "Email du studio à configurer",
+    "phonePending": "Téléphone / WhatsApp à configurer",
+    "rights": "Tous droits réservés."
+  }
+}
