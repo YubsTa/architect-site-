@@ -6,22 +6,23 @@ export type ButtonVariant = 'primary' | 'secondary' | 'outline' | 'ghost';
 export type ButtonSize = 'sm' | 'md' | 'lg';
 
 const BASE_STYLES =
-  'inline-flex items-center justify-center gap-2 font-sans font-medium tracking-[0.01em] transition-colors duration-200 ease-architectural focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink-primary disabled:pointer-events-none disabled:opacity-50';
+  'inline-flex items-center justify-center gap-2 whitespace-nowrap font-sans font-medium tracking-[0.015em] transition-colors duration-200 ease-architectural focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink-primary disabled:pointer-events-none disabled:opacity-45';
 
 const VARIANT_STYLES: Record<ButtonVariant, string> = {
-  primary: 'bg-ink-primary text-surface hover:bg-[#343631] border border-ink-primary rounded-subtle',
+  primary:
+    'bg-[#222320] text-[#FFFFFF] border border-[#222320] hover:bg-[#B7AA96] hover:border-[#B7AA96] hover:text-[#222320] active:bg-[#9D8F7A] active:border-[#9D8F7A] active:text-[#222320] rounded-subtle',
   secondary:
-    'bg-accent text-ink-primary hover:bg-accent-dark border border-accent hover:border-accent-dark rounded-subtle',
+    'bg-transparent text-[#222320] border border-[#D8D5CE] hover:bg-[#EFECE5] hover:border-[#B7AA96] active:bg-[#E6E2D8] rounded-subtle',
   outline:
-    'bg-transparent text-ink-primary border border-ink-primary/30 hover:border-ink-primary hover:bg-ink-primary/[0.03] rounded-subtle',
+    'bg-transparent text-[#222320] border border-[#D8D5CE] hover:bg-[#EFECE5] hover:border-[#B7AA96] active:bg-[#E6E2D8] rounded-subtle',
   ghost:
-    'bg-transparent text-ink-primary hover:text-ink-secondary underline-offset-4 hover:underline px-0',
+    'bg-transparent text-[#222320] hover:text-[#77766F] underline-offset-4 hover:underline px-0',
 };
 
 const SIZE_STYLES: Record<ButtonSize, string> = {
-  sm: 'px-4 py-2 text-body-sm',
-  md: 'px-6 py-3 text-body-sm',
-  lg: 'px-7 py-3.5 text-body-md',
+  sm: 'min-h-[40px] px-5 py-2 text-body-sm',
+  md: 'min-h-[46px] px-6 py-2.5 text-body-sm',
+  lg: 'min-h-[52px] px-7 py-3 text-body-md',
 };
 
 export function buttonClasses(

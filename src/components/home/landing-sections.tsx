@@ -23,30 +23,30 @@ export function HeroSection({
   messages: Messages;
 }) {
   return (
-    <Section surface="canvas" spacing="compact" className="pt-10 pb-16 md:pt-14 md:pb-24">
+    <Section surface="canvas" spacing="compact" className="pt-8 pb-14 md:pt-12 md:pb-20">
       <Container>
-        <div className="grid grid-cols-1 items-end gap-8 lg:grid-cols-12">
-          <div className="lg:col-span-8">
-            <EditorialHeading as="h1" scale="display-xl">
+        <div className="grid grid-cols-1 items-end gap-6 lg:grid-cols-12 lg:gap-10">
+          <div className="lg:col-span-7">
+            <EditorialHeading as="h1" scale="display-xl" className="max-w-2xl">
               {messages.hero.title}
             </EditorialHeading>
           </div>
-          <div className="lg:col-span-4">
-            <Text size="md" tone="secondary" className="max-w-md">
+          <div className="lg:col-span-5 lg:pb-1">
+            <Text size="md" tone="secondary" className="max-w-lg">
               {messages.hero.subtitle}
             </Text>
-            <div className="mt-6 flex flex-wrap items-center gap-4">
+            <div className="mt-6 flex flex-wrap items-center gap-3.5">
               <ButtonLink href={`/${locale}/contact`} variant="primary" size="md">
                 {messages.hero.primaryCta}
               </ButtonLink>
-              <ButtonLink href={`/${locale}/projects`} variant="ghost" size="md">
+              <ButtonLink href={`/${locale}/projects`} variant="secondary" size="md">
                 {messages.hero.secondaryCta}
               </ButtonLink>
             </div>
           </div>
         </div>
 
-        <div className="mt-10 md:mt-14">
+        <div className="mt-8 md:mt-12">
           <BeforeAfterSlider
             finishedImage={HERO_COMPARISON_MEDIA.finishedImage}
             sketchImage={HERO_COMPARISON_MEDIA.sketchImage}
@@ -76,26 +76,26 @@ export function StudioIntroSection({
   return (
     <Section surface="surface" spacing="spacious" bordered>
       <Container>
-        <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-16">
+        <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-16">
           <div className="lg:col-span-6">
-            <Text size="caption" tone="secondary">
+            <Text size="caption" tone="secondary" className="uppercase tracking-[0.16em]">
               {messages.home.studioLabel}
             </Text>
-            <EditorialHeading as="h2" scale="display-lg" className="mt-4">
+            <EditorialHeading as="h2" scale="display-lg" className="mt-3.5">
               {messages.home.studioTitle}
             </EditorialHeading>
-            <Text size="lg" tone="secondary" className="mt-6 max-w-prose">
+            <Text size="lg" tone="secondary" className="mt-5 max-w-prose">
               {messages.home.studioBody}
             </Text>
             <div className="mt-8">
-              <ButtonLink href={`/${locale}/studio`} variant="outline" size="md">
+              <ButtonLink href={`/${locale}/studio`} variant="secondary" size="md">
                 {messages.home.studioCta}
               </ButtonLink>
             </div>
           </div>
 
           <div className="lg:col-span-6">
-            <div className="relative aspect-[4/3] w-full overflow-hidden rounded-subtle border border-border-subtle bg-canvas">
+            <div className="relative aspect-[4/3] w-full overflow-hidden rounded-subtle border border-[#E6E3DC] bg-canvas">
               <Image
                 src="/images/project-courtyard.jpg"
                 alt={messages.home.studioTitle}
@@ -123,89 +123,152 @@ export function FeaturedProjectsSection({
   const featured = projects.filter((p) => p.isPublished && p.isFeatured).slice(0, 6);
   if (featured.length === 0) return null;
 
+  const [leadProject, ...secondaryProjects] = featured;
+  const leadCategory =
+    messages.projects.categories[leadProject.category] ?? leadProject.category;
+
   return (
     <Section surface="canvas" spacing="spacious" bordered>
       <Container>
         <div className="flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
           <div>
-            <Text size="caption" tone="secondary">
+            <Text size="caption" tone="secondary" className="uppercase tracking-[0.16em]">
               {messages.home.featuredLabel}
             </Text>
             <EditorialHeading as="h2" scale="display-lg" className="mt-3">
               {messages.home.featuredTitle}
             </EditorialHeading>
           </div>
-          <ButtonLink href={`/${locale}/projects`} variant="ghost" size="md">
+          <ButtonLink href={`/${locale}/projects`} variant="secondary" size="md">
             {messages.home.featuredAllLink}
           </ButtonLink>
         </div>
 
-        <div className="mt-12 grid grid-cols-1 gap-x-8 gap-y-12 md:grid-cols-2 lg:grid-cols-3">
-          {featured.map((project, index) => {
-            const categoryLabel =
-              messages.projects.categories[project.category] ?? project.category;
-            return (
-              <article
-                key={project.id}
-                className={index === 0 ? 'md:col-span-2 lg:col-span-2' : ''}
-              >
-                <Link
-                  href={`/${locale}/projects/${project.slug}`}
-                  className="group block focus-visible:outline-offset-4"
-                >
-                  <div
-                    className={`relative w-full overflow-hidden rounded-subtle border border-border-subtle bg-surface ${
-                      index === 0 ? 'aspect-[16/10]' : 'aspect-[4/3]'
-                    }`}
-                  >
-                    {project.coverImage ? (
-                      <Image
-                        src={project.coverImage}
-                        alt={project.title}
-                        fill
-                        sizes={
-                          index === 0
-                            ? '(max-width: 1024px) 100vw, 66vw'
-                            : '(max-width: 1024px) 100vw, 33vw'
-                        }
-                        className="object-cover transition-transform duration-700 ease-architectural group-hover:scale-[1.02]"
-                      />
-                    ) : (
-                      <div className="flex h-full items-center justify-center bg-canvas text-caption text-ink-secondary">
-                        {project.title}
-                      </div>
-                    )}
-                  </div>
+        {/* Lead editorial project */}
+        <article className="mt-10 border-t border-[#E6E3DC] pt-10">
+          <Link
+            href={`/${locale}/projects/${leadProject.slug}`}
+            className="group grid grid-cols-1 items-center gap-8 focus-visible:outline-offset-4 lg:grid-cols-12 lg:gap-12"
+          >
+            <div className="relative aspect-[16/10] w-full overflow-hidden rounded-subtle border border-[#E6E3DC] bg-surface lg:col-span-8">
+              {leadProject.coverImage ? (
+                <Image
+                  src={leadProject.coverImage}
+                  alt={leadProject.title}
+                  fill
+                  sizes="(max-width: 1024px) 100vw, 66vw"
+                  className="object-cover transition-transform duration-700 ease-architectural group-hover:scale-[1.02]"
+                />
+              ) : (
+                <div className="flex h-full items-center justify-center bg-canvas text-caption text-ink-secondary">
+                  {leadProject.title}
+                </div>
+              )}
+            </div>
 
-                  <div className="mt-5 flex items-start justify-between gap-4">
-                    <div>
-                      <div className="flex flex-wrap items-center gap-2">
-                        <Text as="span" size="caption" tone="secondary">
-                          {categoryLabel}
-                        </Text>
-                        {project.isDemo && (
-                          <Badge tone="neutral">{messages.projects.demoTag}</Badge>
-                        )}
-                      </div>
-                      <h3 className="mt-1.5 font-serif text-display-sm text-ink-primary transition-colors group-hover:text-ink-secondary">
-                        {project.title}
-                      </h3>
-                      {(project.location || project.year) && (
-                        <Text size="sm" tone="secondary" className="mt-1">
-                          {[project.location, project.year].filter(Boolean).join(' — ')}
-                        </Text>
+            <div className="lg:col-span-4">
+              <div className="flex flex-wrap items-center gap-2.5">
+                <Text
+                  as="span"
+                  size="caption"
+                  tone="secondary"
+                  className="uppercase tracking-[0.14em]"
+                >
+                  {leadCategory}
+                </Text>
+                {leadProject.isDemo && (
+                  <Badge tone="neutral">{messages.projects.demoTag}</Badge>
+                )}
+              </div>
+
+              <div className="mt-3 flex items-start justify-between gap-4">
+                <h3 className="font-serif text-display-md text-[#222320] transition-colors duration-200 group-hover:text-[#77766F]">
+                  {leadProject.title}
+                </h3>
+                <ArrowUpRight
+                  className="mt-2 h-5 w-5 shrink-0 text-[#77766F] transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-[#222320]"
+                  aria-hidden="true"
+                />
+              </div>
+
+              {(leadProject.location || leadProject.year) && (
+                <Text size="sm" tone="secondary" className="mt-2.5">
+                  {[leadProject.location, leadProject.year].filter(Boolean).join(' — ')}
+                </Text>
+              )}
+
+              {leadProject.summary && (
+                <Text size="sm" tone="secondary" className="mt-4 leading-relaxed">
+                  {leadProject.summary}
+                </Text>
+              )}
+            </div>
+          </Link>
+        </article>
+
+        {/* Balanced 2-column grid for remaining featured projects */}
+        {secondaryProjects.length > 0 && (
+          <div className="mt-12 grid grid-cols-1 gap-x-8 gap-y-12 border-t border-[#E6E3DC] pt-12 md:grid-cols-2">
+            {secondaryProjects.map((project) => {
+              const categoryLabel =
+                messages.projects.categories[project.category] ?? project.category;
+              return (
+                <article key={project.id}>
+                  <Link
+                    href={`/${locale}/projects/${project.slug}`}
+                    className="group block focus-visible:outline-offset-4"
+                  >
+                    <div className="relative aspect-[4/3] w-full overflow-hidden rounded-subtle border border-[#E6E3DC] bg-surface">
+                      {project.coverImage ? (
+                        <Image
+                          src={project.coverImage}
+                          alt={project.title}
+                          fill
+                          sizes="(max-width: 768px) 100vw, 50vw"
+                          className="object-cover transition-transform duration-700 ease-architectural group-hover:scale-[1.02]"
+                        />
+                      ) : (
+                        <div className="flex h-full items-center justify-center bg-canvas text-caption text-ink-secondary">
+                          {project.title}
+                        </div>
                       )}
                     </div>
-                    <ArrowUpRight
-                      className="mt-1 h-4 w-4 shrink-0 text-ink-secondary transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-ink-primary"
-                      aria-hidden="true"
-                    />
-                  </div>
-                </Link>
-              </article>
-            );
-          })}
-        </div>
+
+                    <div className="mt-5 flex items-start justify-between gap-4">
+                      <div>
+                        <div className="flex flex-wrap items-center gap-2.5">
+                          <Text
+                            as="span"
+                            size="caption"
+                            tone="secondary"
+                            className="uppercase tracking-[0.14em]"
+                          >
+                            {categoryLabel}
+                          </Text>
+                          {project.isDemo && (
+                            <Badge tone="neutral">{messages.projects.demoTag}</Badge>
+                          )}
+                        </div>
+                        <h3 className="mt-2 font-serif text-display-sm text-[#222320] transition-colors duration-200 group-hover:text-[#77766F]">
+                          {project.title}
+                        </h3>
+                        {(project.location || project.year) && (
+                          <Text size="sm" tone="secondary" className="mt-1.5">
+                            {[project.location, project.year].filter(Boolean).join(' — ')}
+                          </Text>
+                        )}
+                      </div>
+                      <ArrowUpRight
+                        className="mt-1.5 h-4 w-4 shrink-0 text-[#77766F] transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-[#222320]"
+                        aria-hidden="true"
+                      />
+                    </div>
+                  </Link>
+                </article>
+              );
+            })}
+          </div>
+        )}
       </Container>
     </Section>
   );
@@ -226,29 +289,32 @@ export function ServicesOverviewSection({
   return (
     <Section surface="surface" spacing="spacious" bordered>
       <Container>
-        <div className="grid grid-cols-1 gap-12 lg:grid-cols-12">
+        <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-12">
           <div className="lg:col-span-4">
-            <Text size="caption" tone="secondary">
+            <Text size="caption" tone="secondary" className="uppercase tracking-[0.16em]">
               {messages.home.servicesLabel}
             </Text>
             <EditorialHeading as="h2" scale="display-md" className="mt-3">
               {messages.home.servicesTitle}
             </EditorialHeading>
             <div className="mt-8">
-              <ButtonLink href={`/${locale}/services`} variant="outline" size="md">
+              <ButtonLink href={`/${locale}/services`} variant="secondary" size="md">
                 {messages.home.servicesAllLink}
               </ButtonLink>
             </div>
           </div>
 
           <div className="lg:col-span-8">
-            <ul className="divide-y divide-border-subtle border-y border-border-subtle">
-              {publishedServices.map((service) => (
+            <ol className="divide-y divide-[#E6E3DC] border-y border-[#E6E3DC]">
+              {publishedServices.map((service, index) => (
                 <li
                   key={service.id}
-                  className="grid grid-cols-1 gap-3 py-7 sm:grid-cols-12 sm:gap-6"
+                  className="grid grid-cols-1 gap-3 py-6 sm:grid-cols-12 sm:items-baseline sm:gap-6 md:py-7"
                 >
-                  <h3 className="font-serif text-display-sm text-ink-primary sm:col-span-5">
+                  <span className="font-sans text-caption font-medium tabular-nums text-[#B7AA96] sm:col-span-1">
+                    {String(index + 1).padStart(2, '0')}
+                  </span>
+                  <h3 className="font-serif text-display-sm text-[#222320] sm:col-span-4">
                     {service.title}
                   </h3>
                   <Text size="sm" tone="secondary" className="sm:col-span-7">
@@ -256,7 +322,7 @@ export function ServicesOverviewSection({
                   </Text>
                 </li>
               ))}
-            </ul>
+            </ol>
           </div>
         </div>
       </Container>
@@ -275,7 +341,7 @@ export function ProcessSection({
     <Section surface="canvas" spacing="spacious" bordered>
       <Container>
         <div className="max-w-2xl">
-          <Text size="caption" tone="secondary">
+          <Text size="caption" tone="secondary" className="uppercase tracking-[0.16em]">
             {messages.home.processLabel}
           </Text>
           <EditorialHeading as="h2" scale="display-lg" className="mt-3">
@@ -283,14 +349,19 @@ export function ProcessSection({
           </EditorialHeading>
         </div>
 
-        <ol className="mt-12 grid grid-cols-1 gap-8 border-t border-border-subtle pt-10 md:grid-cols-2 lg:grid-cols-5">
+        <ol className="mt-10 grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-5 lg:gap-7">
           {steps.map((step) => (
-            <li key={step.stepNumber} className="space-y-3">
-              <span className="font-sans text-caption text-ink-secondary">
+            <li
+              key={step.stepNumber}
+              className="flex flex-col border-t border-[#D8D5CE] pt-5"
+            >
+              <span className="font-sans text-caption font-medium tabular-nums text-[#B7AA96]">
                 {String(step.stepNumber).padStart(2, '0')}
               </span>
-              <h3 className="font-serif text-xl text-ink-primary">{step.title}</h3>
-              <Text size="sm" tone="secondary">
+              <h3 className="mt-3 font-serif text-xl leading-snug text-[#222320]">
+                {step.title}
+              </h3>
+              <Text size="sm" tone="secondary" className="mt-2.5">
                 {step.description}
               </Text>
             </li>
@@ -315,7 +386,7 @@ export function TestimonialsSection({
   return (
     <Section surface="surface" spacing="spacious" bordered>
       <Container>
-        <Text size="caption" tone="secondary">
+        <Text size="caption" tone="secondary" className="uppercase tracking-[0.16em]">
           {messages.home.testimonialsLabel}
         </Text>
         <EditorialHeading as="h2" scale="display-md" className="mt-3">
@@ -326,12 +397,12 @@ export function TestimonialsSection({
           {published.map((item) => (
             <blockquote
               key={item.id}
-              className="border-t border-border-subtle pt-6"
+              className="border-t border-[#E6E3DC] pt-6"
             >
-              <p className="font-serif text-xl leading-relaxed text-ink-primary">
+              <p className="font-serif text-xl leading-relaxed text-[#222320]">
                 “{item.quote}”
               </p>
-              <footer className="mt-4 font-sans text-body-sm text-ink-secondary">
+              <footer className="mt-4 font-sans text-body-sm text-[#77766F]">
                 {item.authorName}
                 {item.projectReference ? ` — ${item.projectReference}` : ''}
               </footer>
@@ -351,18 +422,20 @@ export function ContactCtaSection({
   messages: Messages;
 }) {
   return (
-    <Section surface="surface" spacing="spacious" bordered>
-      <Container narrow className="text-center">
-        <EditorialHeading as="h2" scale="display-lg">
-          {messages.home.ctaTitle}
-        </EditorialHeading>
-        <Text size="md" tone="secondary" className="mx-auto mt-5 max-w-xl">
-          {messages.home.ctaSubtitle}
-        </Text>
-        <div className="mt-9">
-          <ButtonLink href={`/${locale}/contact`} variant="primary" size="lg">
-            {messages.home.ctaButton}
-          </ButtonLink>
+    <Section surface="surface" spacing="default" bordered>
+      <Container>
+        <div className="rounded-subtle border border-[#E6E3DC] bg-[#F7F6F2] px-6 py-12 text-center sm:px-12 md:py-16">
+          <EditorialHeading as="h2" scale="display-lg" className="mx-auto max-w-2xl">
+            {messages.home.ctaTitle}
+          </EditorialHeading>
+          <Text size="md" tone="secondary" className="mx-auto mt-4 max-w-xl">
+            {messages.home.ctaSubtitle}
+          </Text>
+          <div className="mt-8">
+            <ButtonLink href={`/${locale}/contact`} variant="primary" size="lg">
+              {messages.home.ctaButton}
+            </ButtonLink>
+          </div>
         </div>
       </Container>
     </Section>

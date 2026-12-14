@@ -33,7 +33,7 @@
     "studioCta": "Découvrir le studio",
     "featuredLabel": "Sélection",
     "featuredTitle": "Projets sélectionnés",
-    "featuredAllLink": "Tous les projets",
+    "featuredAllLink": "Découvrir les projets",
     "servicesLabel": "Prestations",
     "servicesTitle": "Des missions adaptées à chaque étape du projet",
     "servicesAllLink": "Explorer nos services",
@@ -58,7 +58,7 @@
     },
     "emptyTitle": "Aucun projet dans cette catégorie",
     "emptyBody": "Sélectionnez une autre catégorie ou consultez l’ensemble du portfolio.",
-    "resetFilter": "Voir tous les projets",
+    "resetFilter": "Découvrir les projets",
     "demoTag": "Concept de démonstration",
     "metaCategory": "Catégorie",
     "metaLocation": "Localisation",
@@ -73,13 +73,13 @@
     "nextProject": "Projet suivant",
     "backToPortfolio": "Retour aux projets",
     "projectCtaTitle": "Un projet similaire en tête ?",
-    "projectCtaButton": "Discuter de votre projet"
+    "projectCtaButton": "Parlons de votre projet"
   },
   "services": {
     "pageTitle": "Services",
     "pageSubtitle": "De la première esquisse aux plans techniques et aux rendus 3D, chaque mission est définie selon vos besoins réels.",
     "ctaTitle": "Besoin d’un accompagnement sur mesure ?",
-    "ctaButton": "Demander un devis"
+    "ctaButton": "Parlons de votre projet"
   },
   "studio": {
     "pageTitle": "Le Studio",
@@ -103,8 +103,8 @@
         "body": "Un périmètre de mission clair à chaque phase, validé par des plans précis et des visualisations fidèles."
       }
     ],
-    "ctaProjects": "Voir les projets",
-    "ctaContact": "Prendre contact"
+    "ctaProjects": "Découvrir les projets",
+    "ctaContact": "Parlons de votre projet"
   },
   "contact": {
     "pageTitle": "Parlons de votre projet",

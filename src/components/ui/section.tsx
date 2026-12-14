@@ -16,9 +16,9 @@ const SURFACE_STYLES: Record<SectionSurface, string> = {
 };
 
 const SPACING_STYLES: Record<SectionSpacing, string> = {
-  compact: 'py-12 md:py-16',
-  default: 'py-16 md:py-24',
-  spacious: 'py-20 md:py-30',
+  compact: 'py-10 md:py-14',
+  default: 'py-14 md:py-20',
+  spacious: 'py-16 md:py-24',
 };
 
 export function Section({

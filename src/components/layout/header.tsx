@@ -52,7 +52,7 @@ export function SiteHeader({ locale, studioName }: SiteHeaderProps) {
   };
 
   useEffect(() => {
-    const onScroll = () => setIsScrolled(window.scrollY > 16);
+    const onScroll = () => setIsScrolled(window.scrollY > 12);
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
@@ -74,24 +74,22 @@ export function SiteHeader({ locale, studioName }: SiteHeaderProps) {
   return (
     <header
       className={cn(
-        'sticky top-0 z-40 w-full transition-colors duration-300 ease-architectural',
-        isScrolled || isMobileMenuOpen
-          ? 'border-b border-border-subtle bg-canvas/95 backdrop-blur-sm'
-          : 'border-b border-transparent bg-canvas'
+        'sticky top-0 z-40 w-full border-b border-[#E6E3DC] bg-[#F7F6F2] transition-shadow duration-200 ease-architectural',
+        isScrolled && !isMobileMenuOpen ? 'shadow-header' : 'shadow-none'
       )}
     >
       <Container>
         <div className="flex h-20 items-center justify-between gap-6">
           <Link
             href={`/${locale}`}
-            className="font-serif text-xl tracking-[-0.015em] text-ink-primary transition-opacity hover:opacity-75"
+            className="font-serif text-xl tracking-[-0.015em] text-[#222320] transition-colors duration-200 hover:text-[#77766F]"
           >
             {studioName}
           </Link>
 
           <nav
             aria-label={dict.nav.primaryNavLabel}
-            className="hidden items-center gap-8 lg:flex"
+            className="hidden items-center gap-9 lg:flex"
           >
             {navItems.map((item) => {
               const active = isActive(item.href, item.exact);
@@ -103,15 +101,15 @@ export function SiteHeader({ locale, studioName }: SiteHeaderProps) {
                   className={cn(
                     'relative py-1 font-sans text-body-sm transition-colors duration-200',
                     active
-                      ? 'text-ink-primary'
-                      : 'text-ink-secondary hover:text-ink-primary'
+                      ? 'font-medium text-[#222320]'
+                      : 'text-[#77766F] hover:text-[#222320]'
                   )}
                 >
                   {item.label}
                   {active && (
                     <span
                       aria-hidden="true"
-                      className="absolute inset-x-0 -bottom-0.5 h-px bg-ink-primary"
+                      className="absolute inset-x-0 -bottom-0.5 h-[1.5px] bg-[#222320]"
                     />
                   )}
                 </Link>
@@ -133,16 +131,16 @@ export function SiteHeader({ locale, studioName }: SiteHeaderProps) {
                     aria-label={LOCALE_NAMES[loc]}
                     aria-current={loc === locale ? 'true' : undefined}
                     className={cn(
-                      'px-1 py-0.5 transition-colors',
+                      'px-1 py-0.5 transition-colors duration-200',
                       loc === locale
-                        ? 'font-medium text-ink-primary'
-                        : 'text-ink-secondary hover:text-ink-primary'
+                        ? 'font-semibold text-[#222320]'
+                        : 'text-[#77766F] hover:text-[#222320]'
                     )}
                   >
                     {LOCALE_LABELS[loc]}
                   </Link>
                   {index < LOCALES.length - 1 && (
-                    <span aria-hidden="true" className="text-border-strong">
+                    <span aria-hidden="true" className="text-[#D8D5CE]">
                       /
                     </span>
                   )}
@@ -161,7 +159,7 @@ export function SiteHeader({ locale, studioName }: SiteHeaderProps) {
             aria-expanded={isMobileMenuOpen}
             aria-controls="mobile-navigation"
             aria-label={isMobileMenuOpen ? dict.nav.closeMenu : dict.nav.openMenu}
-            className="inline-flex h-10 w-10 items-center justify-center rounded-subtle border border-border-subtle text-ink-primary transition-colors hover:border-ink-primary lg:hidden"
+            className="inline-flex h-10 w-10 items-center justify-center rounded-subtle border border-[#D8D5CE] bg-[#F7F6F2] text-[#222320] transition-colors duration-200 hover:bg-[#EFECE5] hover:border-[#B7AA96] lg:hidden"
           >
             {isMobileMenuOpen ? (
               <X className="h-5 w-5" aria-hidden="true" />
@@ -176,14 +174,14 @@ export function SiteHeader({ locale, studioName }: SiteHeaderProps) {
         {isMobileMenuOpen && (
           <motion.div
             id="mobile-navigation"
-            initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: -8 }}
+            initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: -6 }}
             animate={{ opacity: 1, y: 0 }}
-            exit={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, y: -8 }}
-            transition={{ duration: shouldReduceMotion ? 0 : 0.22, ease: [0.22, 1, 0.36, 1] }}
-            className="border-t border-border-subtle bg-canvas lg:hidden"
+            exit={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, y: -6 }}
+            transition={{ duration: shouldReduceMotion ? 0 : 0.2, ease: [0.22, 1, 0.36, 1] }}
+            className="border-t border-[#E6E3DC] bg-[#F7F6F2] lg:hidden"
           >
             <Container className="py-6">
-              <nav aria-label={dict.nav.primaryNavLabel} className="flex flex-col gap-1">
+              <nav aria-label={dict.nav.primaryNavLabel} className="flex flex-col divide-y divide-[#E6E3DC]">
                 {navItems.map((item) => {
                   const active = isActive(item.href, item.exact);
                   return (
@@ -192,10 +190,10 @@ export function SiteHeader({ locale, studioName }: SiteHeaderProps) {
                       href={item.href}
                       aria-current={active ? 'page' : undefined}
                       className={cn(
-                        'py-3 font-serif text-xl transition-colors',
+                        'py-3.5 font-serif text-xl transition-colors duration-200',
                         active
-                          ? 'text-ink-primary'
-                          : 'text-ink-secondary hover:text-ink-primary'
+                          ? 'text-[#222320]'
+                          : 'text-[#77766F] hover:text-[#222320]'
                       )}
                     >
                       {item.label}
@@ -204,7 +202,7 @@ export function SiteHeader({ locale, studioName }: SiteHeaderProps) {
                 })}
               </nav>
 
-              <div className="mt-6 flex flex-col gap-5 border-t border-border-subtle pt-6">
+              <div className="mt-6 flex flex-col gap-5 border-t border-[#E6E3DC] pt-6">
                 <div
                   role="group"
                   aria-label={dict.nav.languageSwitcherLabel}
@@ -217,10 +215,10 @@ export function SiteHeader({ locale, studioName }: SiteHeaderProps) {
                       lang={loc}
                       aria-current={loc === locale ? 'true' : undefined}
                       className={cn(
-                        'py-1 transition-colors',
+                        'py-1 transition-colors duration-200',
                         loc === locale
-                          ? 'border-b border-ink-primary font-medium text-ink-primary'
-                          : 'text-ink-secondary hover:text-ink-primary'
+                          ? 'border-b border-[#222320] font-medium text-[#222320]'
+                          : 'text-[#77766F] hover:text-[#222320]'
                       )}
                     >
                       {LOCALE_NAMES[loc]}

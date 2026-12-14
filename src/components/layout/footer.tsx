@@ -22,31 +22,31 @@ export function SiteFooter({ locale, settings }: SiteFooterProps) {
   ];
 
   return (
-    <footer className="border-t border-border-subtle bg-surface">
-      <Container className="py-16 md:py-20">
-        <div className="grid grid-cols-1 gap-12 md:grid-cols-12">
+    <footer className="border-t border-[#E6E3DC] bg-[#FFFFFF]">
+      <Container className="py-14 md:py-16">
+        <div className="grid grid-cols-1 gap-10 md:grid-cols-12 md:gap-8">
           <div className="md:col-span-5">
             <Link
               href={`/${locale}`}
-              className="font-serif text-2xl tracking-[-0.015em] text-ink-primary"
+              className="font-serif text-2xl tracking-[-0.015em] text-[#222320] transition-colors duration-200 hover:text-[#77766F]"
             >
               {settings.studioName}
             </Link>
-            <Text size="sm" tone="secondary" className="mt-4 max-w-sm">
+            <Text size="sm" tone="secondary" className="mt-3.5 max-w-sm">
               {settings.tagline}
             </Text>
           </div>
 
           <div className="md:col-span-3">
-            <h2 className="font-sans text-caption font-medium text-ink-primary">
+            <h2 className="font-sans text-caption font-medium uppercase tracking-[0.14em] text-[#222320]">
               {dict.footer.navigationTitle}
             </h2>
-            <ul className="mt-4 space-y-3">
+            <ul className="mt-4 space-y-2.5">
               {navLinks.map((link) => (
                 <li key={link.href}>
                   <Link
                     href={link.href}
-                    className="font-sans text-body-sm text-ink-secondary transition-colors hover:text-ink-primary"
+                    className="font-sans text-body-sm text-[#77766F] transition-colors duration-200 hover:text-[#222320]"
                   >
                     {link.label}
                   </Link>
@@ -56,16 +56,16 @@ export function SiteFooter({ locale, settings }: SiteFooterProps) {
           </div>
 
           <div className="md:col-span-4">
-            <h2 className="font-sans text-caption font-medium text-ink-primary">
+            <h2 className="font-sans text-caption font-medium uppercase tracking-[0.14em] text-[#222320]">
               {dict.footer.contactTitle}
             </h2>
-            <ul className="mt-4 space-y-3 font-sans text-body-sm text-ink-secondary">
+            <ul className="mt-4 space-y-2.5 font-sans text-body-sm text-[#77766F]">
               <li>{settings.location ?? dict.footer.locationPending}</li>
               <li>
                 {settings.email ? (
                   <a
                     href={`mailto:${settings.email}`}
-                    className="transition-colors hover:text-ink-primary"
+                    className="transition-colors duration-200 hover:text-[#222320]"
                   >
                     {settings.email}
                   </a>
@@ -84,22 +84,22 @@ export function SiteFooter({ locale, settings }: SiteFooterProps) {
           </div>
         </div>
 
-        <Divider className="my-10" />
+        <Divider className="my-9" />
 
-        <div className="flex flex-col gap-4 text-caption text-ink-secondary sm:flex-row sm:items-center sm:justify-between">
+        <div className="flex flex-col gap-3 text-caption text-[#77766F] sm:flex-row sm:items-center sm:justify-between">
           <p>
             © {currentYear} {settings.studioName}. {dict.footer.rights}
           </p>
-          <div className="flex items-center gap-6">
+          <div className="flex flex-wrap items-center gap-6">
             <Link
               href={`/${locale}/legal`}
-              className="transition-colors hover:text-ink-primary"
+              className="transition-colors duration-200 hover:text-[#222320]"
             >
               {dict.footer.legal}
             </Link>
             <Link
               href={`/${locale}/privacy`}
-              className="transition-colors hover:text-ink-primary"
+              className="transition-colors duration-200 hover:text-[#222320]"
             >
               {dict.footer.privacy}
             </Link>

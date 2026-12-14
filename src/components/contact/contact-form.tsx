@@ -9,7 +9,7 @@ export interface ContactFormProps {
 }
 
 const INPUT_CLASS =
-  'mt-2 block w-full rounded-subtle border border-border-subtle bg-surface px-4 py-3 font-sans text-body-sm text-ink-primary placeholder:text-ink-secondary/60 transition-colors focus:border-ink-primary focus:outline-none';
+  'mt-2 block w-full rounded-subtle border border-[#D8D5CE] bg-[#FFFFFF] px-4 py-3 font-sans text-body-sm text-[#222320] placeholder:text-[#77766F]/70 transition-colors focus:border-[#222320] focus:outline-none';
 
 export function ContactForm({ messages }: ContactFormProps) {
   const form = messages.contact.form;
@@ -80,9 +80,9 @@ export function ContactForm({ messages }: ContactFormProps) {
     return (
       <div
         role="status"
-        className="rounded-subtle border border-border-subtle bg-surface p-8 md:p-10"
+        className="rounded-subtle border border-[#E6E3DC] bg-[#FFFFFF] p-8 md:p-10"
       >
-        <h2 className="font-serif text-display-sm text-ink-primary">
+        <h2 className="font-serif text-display-sm text-[#222320]">
           {form.successTitle}
         </h2>
         <Text size="md" tone="secondary" className="mt-3">
@@ -110,7 +110,7 @@ export function ContactForm({ messages }: ContactFormProps) {
 
       <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
         <div>
-          <label htmlFor="fullName" className="block font-sans text-body-sm text-ink-primary">
+          <label htmlFor="fullName" className="block font-sans text-body-sm text-[#222320]">
             {form.fullName} *
           </label>
           <input
@@ -125,7 +125,7 @@ export function ContactForm({ messages }: ContactFormProps) {
         </div>
 
         <div>
-          <label htmlFor="email" className="block font-sans text-body-sm text-ink-primary">
+          <label htmlFor="email" className="block font-sans text-body-sm text-[#222320]">
             {form.email} *
           </label>
           <input
@@ -142,7 +142,7 @@ export function ContactForm({ messages }: ContactFormProps) {
 
       <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
         <div>
-          <label htmlFor="phone" className="block font-sans text-body-sm text-ink-primary">
+          <label htmlFor="phone" className="block font-sans text-body-sm text-[#222320]">
             {form.phone}
           </label>
           <input
@@ -156,7 +156,7 @@ export function ContactForm({ messages }: ContactFormProps) {
         </div>
 
         <div>
-          <label htmlFor="location" className="block font-sans text-body-sm text-ink-primary">
+          <label htmlFor="location" className="block font-sans text-body-sm text-[#222320]">
             {form.location} *
           </label>
           <input
@@ -173,7 +173,7 @@ export function ContactForm({ messages }: ContactFormProps) {
 
       <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
         <div>
-          <label htmlFor="projectType" className="block font-sans text-body-sm text-ink-primary">
+          <label htmlFor="projectType" className="block font-sans text-body-sm text-[#222320]">
             {form.projectType} *
           </label>
           <select
@@ -192,7 +192,7 @@ export function ContactForm({ messages }: ContactFormProps) {
         </div>
 
         <div>
-          <label htmlFor="areaSqm" className="block font-sans text-body-sm text-ink-primary">
+          <label htmlFor="areaSqm" className="block font-sans text-body-sm text-[#222320]">
             {form.area}
           </label>
           <input
@@ -208,7 +208,7 @@ export function ContactForm({ messages }: ContactFormProps) {
 
       <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
         <div>
-          <label htmlFor="budget" className="block font-sans text-body-sm text-ink-primary">
+          <label htmlFor="budget" className="block font-sans text-body-sm text-[#222320]">
             {form.budget}
           </label>
           <input
@@ -222,7 +222,7 @@ export function ContactForm({ messages }: ContactFormProps) {
         </div>
 
         <div>
-          <label htmlFor="timeline" className="block font-sans text-body-sm text-ink-primary">
+          <label htmlFor="timeline" className="block font-sans text-body-sm text-[#222320]">
             {form.timeline}
           </label>
           <input
@@ -237,7 +237,7 @@ export function ContactForm({ messages }: ContactFormProps) {
       </div>
 
       <div>
-        <label htmlFor="description" className="block font-sans text-body-sm text-ink-primary">
+        <label htmlFor="description" className="block font-sans text-body-sm text-[#222320]">
           {form.description} *
         </label>
         <textarea
@@ -259,9 +259,9 @@ export function ContactForm({ messages }: ContactFormProps) {
           required
           checked={consentAccepted}
           onChange={(e) => setConsentAccepted(e.target.checked)}
-          className="mt-1 h-4 w-4 rounded-subtle border-border-strong accent-ink-primary"
+          className="mt-1 h-4 w-4 rounded-subtle border-[#D8D5CE] accent-[#222320]"
         />
-        <label htmlFor="consentAccepted" className="font-sans text-body-sm text-ink-secondary">
+        <label htmlFor="consentAccepted" className="font-sans text-body-sm text-[#77766F]">
           {form.consent} *
         </label>
       </div>

@@ -6,13 +6,14 @@
   --font-playfair: 'Playfair Display';
   --font-inter: 'Inter';
   --color-canvas: #F7F6F2;
+  --color-canvas-hover: #EFECE5;
   --color-surface: #FFFFFF;
   --color-ink-primary: #222320;
   --color-ink-secondary: #77766F;
-  --color-accent: #C6B79F;
-  --color-accent-dark: #A59479;
+  --color-accent: #B7AA96;
+  --color-accent-dark: #9D8F7A;
   --color-border-subtle: #E6E3DC;
-  --color-border-strong: #D2CEC4;
+  --color-border-strong: #D8D5CE;
 }
 
 @layer base {
@@ -43,6 +44,7 @@
   body {
     background-color: var(--color-canvas);
     color: var(--color-ink-primary);
+    overflow-x: hidden;
     font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
   }
 
@@ -56,7 +58,7 @@
   }
 
   ::selection {
-    background-color: rgba(198, 183, 159, 0.35);
+    background-color: rgba(183, 170, 150, 0.35);
     color: var(--color-ink-primary);
   }
 

@@ -56,30 +56,30 @@ export function BeforeAfterSlider({
     if (prefersReducedMotion) return;
 
     const target = clamp(initialPosition, 10, 90);
-    const startOffset = clamp(target - 14, 15, 85);
+    const startOffset = clamp(target - 12, 15, 85);
 
     setPosition(startOffset);
     setIsIntroAnimating(true);
 
+    let timerId: number | undefined;
+    let endTimerId: number | undefined;
+
     const frameId = window.requestAnimationFrame(() => {
-      const timerId = window.setTimeout(() => {
+      timerId = window.setTimeout(() => {
         if (!hasInteractedRef.current) {
           setPosition(target);
         }
-      }, 280);
+      }, 260);
 
-      const endTimerId = window.setTimeout(() => {
+      endTimerId = window.setTimeout(() => {
         setIsIntroAnimating(false);
-      }, 1300);
-
-      return () => {
-        window.clearTimeout(timerId);
-        window.clearTimeout(endTimerId);
-      };
+      }, 1250);
     });
 
     return () => {
       window.cancelAnimationFrame(frameId);
+      if (timerId !== undefined) window.clearTimeout(timerId);
+      if (endTimerId !== undefined) window.clearTimeout(endTimerId);
     };
   }, [animateOnMount, initialPosition]);
 
@@ -165,7 +165,7 @@ export function BeforeAfterSlider({
         onPointerUp={handlePointerUp}
         onPointerCancel={handlePointerUp}
         className={cn(
-          'group relative aspect-[4/3] w-full overflow-hidden rounded-subtle border border-border-subtle bg-surface select-none touch-none sm:aspect-[16/10] lg:aspect-[16/9]',
+          'group relative aspect-[4/3] w-full overflow-hidden rounded-subtle border border-[#D8D5CE] bg-[#FFFFFF] select-none touch-none sm:aspect-[16/10] lg:aspect-[16/9]',
           isDragging ? 'cursor-grabbing' : 'cursor-ew-resize'
         )}
       >
@@ -202,27 +202,27 @@ export function BeforeAfterSlider({
         {/* Accessible hidden description of finished image for screen readers */}
         <span className="sr-only">{finishedAlt}</span>
 
-        {/* Visible corner labels */}
-        <div className="pointer-events-none absolute inset-x-4 top-4 z-10 flex items-center justify-between sm:inset-x-6 sm:top-6">
-          <span className="rounded-subtle border border-surface/30 bg-ink-primary/70 px-3 py-1.5 font-sans text-caption text-surface backdrop-blur-[2px]">
+        {/* Opaque architectural labels — crisp legibility without glassmorphism */}
+        <div className="pointer-events-none absolute inset-x-3 top-3 z-10 flex items-center justify-between sm:inset-x-5 sm:top-5">
+          <span className="rounded-subtle border border-[#222320] bg-[#222320] px-3.5 py-1.5 font-sans text-[11px] font-medium uppercase tracking-[0.14em] text-[#FFFFFF]">
             {finishedLabel}
           </span>
-          <span className="rounded-subtle border border-border-subtle bg-surface/90 px-3 py-1.5 font-sans text-caption text-ink-primary backdrop-blur-[2px]">
+          <span className="rounded-subtle border border-[#D8D5CE] bg-[#F7F6F2] px-3.5 py-1.5 font-sans text-[11px] font-medium uppercase tracking-[0.14em] text-[#222320]">
             {sketchLabel}
           </span>
         </div>
 
-        {/* Vertical divider line */}
+        {/* Crisp vertical divider line */}
         <div
           aria-hidden="true"
           className={cn(
-            'pointer-events-none absolute inset-y-0 z-20 w-[1.5px] -translate-x-1/2 bg-surface shadow-[0_0_12px_rgba(34,35,32,0.35)]',
+            'pointer-events-none absolute inset-y-0 z-20 w-[2px] -translate-x-1/2 bg-[#FFFFFF] shadow-[0_0_8px_rgba(34,35,32,0.35)]',
             transitionClass
           )}
           style={{ left: `${position}%` }}
         />
 
-        {/* Circular draggable & keyboard-accessible handle */}
+        {/* Tactile draggable & keyboard-accessible central handle */}
         <div
           role="slider"
           tabIndex={0}
@@ -233,18 +233,20 @@ export function BeforeAfterSlider({
           aria-valuetext={`${Math.round(position)}% ${finishedLabel}, ${100 - Math.round(position)}% ${sketchLabel}`}
           onKeyDown={handleKeyDown}
           className={cn(
-            'absolute top-1/2 z-30 flex h-11 w-11 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border border-ink-primary/15 bg-surface text-ink-primary shadow-elevated focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink-primary sm:h-12 sm:w-12',
-            isDragging ? 'scale-105' : 'group-hover:scale-105',
+            'absolute top-1/2 z-30 flex h-12 w-12 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border-2 bg-[#FFFFFF] text-[#222320] shadow-elevated focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#222320] sm:h-13 sm:w-13',
+            isDragging
+              ? 'scale-105 border-[#B7AA96] bg-[#F7F6F2]'
+              : 'border-[#222320] group-hover:border-[#B7AA96]',
             transitionClass
           )}
           style={{ left: `${position}%` }}
         >
-          <MoveHorizontal className="h-5 w-5" aria-hidden="true" />
+          <MoveHorizontal className="h-5 w-5 stroke-[1.75]" aria-hidden="true" />
         </div>
       </div>
 
       {hintText && (
-        <p className="mt-3 text-center font-sans text-caption text-ink-secondary">
+        <p className="mt-3.5 text-center font-sans text-caption text-[#77766F]">
           {hintText}
         </p>
       )}

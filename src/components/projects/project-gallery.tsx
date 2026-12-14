@@ -53,7 +53,7 @@ export function ProjectGallery({
       <div
         role="group"
         aria-label={messages.projects.metaCategory}
-        className="flex flex-wrap items-center gap-2 border-b border-border-subtle pb-6"
+        className="flex flex-wrap items-center gap-2.5 border-b border-[#E6E3DC] pb-6"
       >
         {CATEGORIES.map((category) => {
           const isSelected = activeCategory === category;
@@ -64,10 +64,10 @@ export function ProjectGallery({
               aria-pressed={isSelected}
               onClick={() => setActiveCategory(category)}
               className={cn(
-                'rounded-subtle border px-4 py-2 font-sans text-body-sm transition-colors duration-200',
+                'min-h-[40px] rounded-subtle border px-4 py-2 font-sans text-body-sm font-medium transition-colors duration-200',
                 isSelected
-                  ? 'border-ink-primary bg-ink-primary text-surface'
-                  : 'border-border-subtle bg-surface text-ink-secondary hover:border-ink-primary/40 hover:text-ink-primary'
+                  ? 'border-[#222320] bg-[#222320] text-[#FFFFFF]'
+                  : 'border-[#D8D5CE] bg-transparent text-[#222320] hover:border-[#B7AA96] hover:bg-[#EFECE5]'
               )}
             >
               {getCategoryLabel(category)}
@@ -80,9 +80,9 @@ export function ProjectGallery({
       {filteredProjects.length === 0 ? (
         <div
           role="status"
-          className="mt-12 rounded-subtle border border-border-subtle bg-surface px-8 py-16 text-center"
+          className="mt-12 rounded-subtle border border-[#E6E3DC] bg-[#FFFFFF] px-8 py-16 text-center"
         >
-          <h2 className="font-serif text-display-sm text-ink-primary">
+          <h2 className="font-serif text-display-sm text-[#222320]">
             {messages.projects.emptyTitle}
           </h2>
           <Text size="sm" tone="secondary" className="mx-auto mt-3 max-w-md">
@@ -90,7 +90,7 @@ export function ProjectGallery({
           </Text>
           <div className="mt-6">
             <Button
-              variant="outline"
+              variant="secondary"
               size="sm"
               onClick={() => setActiveCategory('all')}
             >
@@ -99,14 +99,14 @@ export function ProjectGallery({
           </div>
         </div>
       ) : (
-        <div className="mt-12 grid grid-cols-1 gap-x-8 gap-y-14 md:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-12 grid grid-cols-1 gap-x-8 gap-y-12 md:grid-cols-2 lg:grid-cols-3">
           {filteredProjects.map((project) => (
             <article key={project.id}>
               <Link
                 href={`/${locale}/projects/${project.slug}`}
                 className="group block focus-visible:outline-offset-4"
               >
-                <div className="relative aspect-[4/3] w-full overflow-hidden rounded-subtle border border-border-subtle bg-surface">
+                <div className="relative aspect-[4/3] w-full overflow-hidden rounded-subtle border border-[#E6E3DC] bg-[#FFFFFF]">
                   {project.coverImage ? (
                     <Image
                       src={project.coverImage}
@@ -124,25 +124,30 @@ export function ProjectGallery({
 
                 <div className="mt-5 flex items-start justify-between gap-4">
                   <div>
-                    <div className="flex flex-wrap items-center gap-2">
-                      <Text as="span" size="caption" tone="secondary">
+                    <div className="flex flex-wrap items-center gap-2.5">
+                      <Text
+                        as="span"
+                        size="caption"
+                        tone="secondary"
+                        className="uppercase tracking-[0.14em]"
+                      >
                         {getCategoryLabel(project.category)}
                       </Text>
                       {project.isDemo && (
                         <Badge tone="neutral">{messages.projects.demoTag}</Badge>
                       )}
                     </div>
-                    <h2 className="mt-1.5 font-serif text-display-sm text-ink-primary transition-colors group-hover:text-ink-secondary">
+                    <h2 className="mt-2 font-serif text-display-sm text-[#222320] transition-colors duration-200 group-hover:text-[#77766F]">
                       {project.title}
                     </h2>
                     {(project.location || project.year) && (
-                      <Text size="sm" tone="secondary" className="mt-1">
+                      <Text size="sm" tone="secondary" className="mt-1.5">
                         {[project.location, project.year].filter(Boolean).join(' — ')}
                       </Text>
                     )}
                   </div>
                   <ArrowUpRight
-                    className="mt-1 h-4 w-4 shrink-0 text-ink-secondary transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-ink-primary"
+                    className="mt-1.5 h-4 w-4 shrink-0 text-[#77766F] transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-[#222320]"
                     aria-hidden="true"
                   />
                 </div>
